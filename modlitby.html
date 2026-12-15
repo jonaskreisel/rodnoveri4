@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slovanské modlitby v rodnověří – ranní, polední, večerní, k předkům, k Domovoji a ke slovanským bohům.">
+  <title>Modlitby a obřady – Rodnověří.cz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Hlavní hlavička a navigace -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="alatyr-symbol" aria-hidden="true"></span>
+        Rodnověří.cz
+      </a>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+
+      <nav class="main-nav" id="main-navigation" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="bohove.html">Bohové</a></li>
+          <li><a href="kolo-roku.html">Kolo roku</a></li>
+          <li><a href="modlitby.html" class="active">Modlitby</a></li>
+          <li><a href="clanky.html">Články</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="slavic-border" aria-hidden="true"></div>
+  </header>
+
+  <!-- Hlavní obsah -->
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Modlitby a slova z duše</h1>
+        <p>
+          V rodnověří není modlitba prosebným škemráním, ale upřímným rozhovorem s bohy, 
+          předky a přírodou. Můžete je pronášet nahlas pod širým nebem, u domácího oltáře i tiše v duchu.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- Filtrování modliteb (js/script.js) -->
+        <div class="filter-bar" role="group" aria-label="Filtrovat modlitby podle zaměření">
+          <button type="button" class="filter-btn active" data-filter="all">Všechny modlitby (15)</button>
+          <button type="button" class="filter-btn" data-filter="denni">Denní rytmus</button>
+          <button type="button" class="filter-btn" data-filter="domov">Předkové a domov</button>
+          <button type="button" class="filter-btn" data-filter="bohove">K bohům</button>
+        </div>
+
+        <div class="grid">
+
+          <!-- 1. Ranní modlitba -->
+          <article class="card" data-category="denni" id="modlitba-ranni">
+            <span class="card-tag">Denní rytmus • Ráno</span>
+            <h3>Ranní pozdrav světlu</h3>
+            <div class="prayer-text">Sláva tobě, jasné Slunce, jež probouzíš spící zemi.
+Sláva tobě, Matko Země, jež neseš mé kroky v míru a síle.
+Sláva vám, moji předkové, jejichž krev tepe v mém srdci.
+Nechť je dnešní den naplněn pravdou, čistou myslí a dobrou prací.</div>
+          </article>
+
+          <!-- 2. Polední modlitba -->
+          <article class="card" data-category="denni" id="modlitba-poledni">
+            <span class="card-tag">Denní rytmus • Poledne</span>
+            <h3>Polední zastavení a vděčnost</h3>
+            <div class="prayer-text">V pravé poledne, kdy Slunce stojí nejvýše nad hlavou,
+zastavuji svůj krok a děkuji za sílu tohoto dne.
+Děkuji za dary země, za chléb i čistou vodu, které mě sytí.
+Nechť mé ruce konají poctivé dílo a mé srdce zůstane klidné.</div>
+          </article>
+
+          <!-- 3. Večerní modlitba -->
+          <article class="card" data-category="denni" id="modlitba-vecerni">
+            <span class="card-tag">Denní rytmus • Večer</span>
+            <h3>Večerní poděkování</h3>
+            <div class="prayer-text">Den se sklání k západu a tichá noc přikrývá zemi.
+Děkuji bohům i předkům za ochranu a vedení v dnešním dni.
+Odevzdávám večernímu větru všechnu tíhu a únavu.
+Nechť můj spánek je hluboký a můj domov bdí pod vaší ochranou.</div>
+          </article>
+
+          <!-- 4. Modlitba k předkům -->
+          <article class="card" data-category="domov" id="modlitba-predci">
+            <span class="card-tag">Rodová paměť</span>
+            <h3>Modlitba k předkům</h3>
+            <div class="prayer-text">Dědové a pradědové, báby a prabáby našeho rodu,
+vy, kteří jste před námi kráčeli po této zemi a budovali náš domov.
+Skláním se před vaší moudrostí, silou i oběťmi, díky nimž dnes žiji.
+Buďte mi oporou v těžkých chvílích a veďte mé kroky po cestě cti.
+Sláva našemu rodu!</div>
+          </article>
+
+          <!-- 5. Modlitba k Domovoji -->
+          <article class="card" data-category="domov" id="modlitba-domovoj">
+            <span class="card-tag">Ochrana domova</span>
+            <h3>Modlitba k Domovoji</h3>
+            <div class="prayer-text">Dobrý hospodáři našeho domu, tichý strážče prahu a krbu,
+děkuji ti, že chráníš náš příbytek před svárem, neštěstím a zlým pohledem.
+Přijmi s úctou tento skromný dar z našeho stolu
+a uchovej v našem domově teplo, svornost a klidný spánek.</div>
+          </article>
+
+          <!-- 6. Modlitba k Rodu -->
+          <article class="card" data-category="bohove" id="modlitba-rod">
+            <span class="card-tag">K bohům • Prapočátek</span>
+            <h3>Modlitba k Rodu</h3>
+            <div class="prayer-text">Všemocný Rode, prameni všeho bytí a jednoto světa,
+ty spojuješ nebe, zemi i hlubiny v jeden živý celek.
+Děkuji ti za dar života, který proudí v mých žilách od počátku věků.
+Pomoz mi ctít řád světa a žít v souladu s tím, co mi bylo dáno.</div>
+          </article>
+
+          <!-- 7. Modlitba k Perunovi -->
+          <article class="card" data-category="bohove" id="modlitba-perun">
+            <span class="card-tag">K bohům • Síla a pravda</span>
+            <h3>Modlitba k Perunovi</h3>
+            <div class="prayer-text">Sláva tobě, mocný Perune, vládce hromu a jasného blesku!
+Ty, který chráníš spravedlnost, pravdu a dané slovo.
+Dej mi odvahu čelit překážkám se vztyčenou hlavou,
+očisti mou mysl od strachu a chraň mou rodinu svou pevnou rukou.</div>
+          </article>
+
+          <!-- 8. Modlitba ke Svarogovi -->
+          <article class="card" data-category="bohove" id="modlitba-svarog">
+            <span class="card-tag">K bohům • Řád a tvoření</span>
+            <h3>Modlitba ke Svarogovi</h3>
+            <div class="prayer-text">Nebeský kováři Svarogu, tvůrče řádu a strážce posvátného ohně,
+ty jsi ukul nebeskou klenbu a naučil lidi poctivému řemeslu.
+Žehnej práci mých rukou, dej mi moudrost při rozhodování
+a udržuj v mé rodině pevné pouto úcty a věrnosti.</div>
+          </article>
+
+          <!-- 9. Modlitba k Velesovi -->
+          <article class="card" data-category="bohove" id="modlitba-veles">
+            <span class="card-tag">K bohům • Moudrost a hojnost</span>
+            <h3>Modlitba k Velesovi</h3>
+            <div class="prayer-text">Moudrý Velesi, strážce hlubokých lesů, stád a tajemství Naví,
+ty znáš skryté cesty světa i píseň lidské duše.
+Otevři mou mysl hlubšímu poznání, provázej mé kroky v nejistotě
+a dopřej mému domu poctivou hojnost a požehnání.</div>
+          </article>
+
+          <!-- 10. Modlitba ke Svantovítovi -->
+          <article class="card" data-category="bohove" id="modlitba-svantovit">
+            <span class="card-tag">K bohům • Jasný vhled</span>
+            <h3>Modlitba ke Svantovítovi</h3>
+            <div class="prayer-text">Veliký Svantovíte, jenž hledíš do všech čtyř stran světa,
+před tvým zrakem se neskryje lež ani temný úmysl.
+Daruj mi jasný pohled, abych rozeznal pravou cestu od bloudění,
+a požehnej mému úsilí silou, vítězstvím a hojnou úrodou.</div>
+          </article>
+
+          <!-- 11. Modlitba k Dažbogovi -->
+          <article class="card" data-category="bohove" id="modlitba-dazbog">
+            <span class="card-tag">K bohům • Světlo a život</span>
+            <h3>Modlitba k Dažbogovi</h3>
+            <div class="prayer-text">Sláva tobě, štědrý Dažbogu, dárce světla, tepla a života!
+My, vnukové tvoji, radujeme se z každého tvého paprsku.
+Prozař mé srdce radostí, zažeň stíny smutku a chladu
+a dej sílu všemu dobrému, co v mém životě klíčí.</div>
+          </article>
+
+          <!-- 12. Modlitba k Mokoši -->
+          <article class="card" data-category="bohove" id="modlitba-mokos">
+            <span class="card-tag">K bohům • Matka Země</span>
+            <h3>Modlitba k Mokoši</h3>
+            <div class="prayer-text">Matko Země Mokoši, živitelko všech tvorů a přadleno osudu,
+děkuji ti za úrodu polí, za čisté prameny vod i za půdu pod mýma nohama.
+Pečuj o mé blízké s mateřskou láskou a laskavostí
+a nauč mě vděčnosti za každý dar, který z tvého klína přijímám.</div>
+          </article>
+
+          <!-- 13. Modlitba k Moraně -->
+          <article class="card" data-category="bohove" id="modlitba-morana">
+            <span class="card-tag">K bohům • Ztišení a proměna</span>
+            <h3>Modlitba k Moraně</h3>
+            <div class="prayer-text">Tichá Morano, paní zimy, sněhu a klidného spánku přírody,
+ty uzavíráš kruh bytí, aby se mohlo zrodit nové jaro.
+Pomoz mi s klidem propustit vše, co už v mém životě dožilo,
+a dopřej mé duši tichý odpočinek v čase zimního ztišení.</div>
+          </article>
+
+          <!-- 14. Modlitba ke Stribogovi -->
+          <article class="card" data-category="bohove" id="modlitba-stribog">
+            <span class="card-tag">K bohům • Vítr a pohyb</span>
+            <h3>Modlitba ke Stribogovi</h3>
+            <div class="prayer-text">Mocný Stribogu, vládce větrů a volných nebeských proudů,
+odvěj z mé mysli těžké myšlenky a starosti minulých dnů.
+Přines do mého života čerstvý vítr, lehkost a jasný dech,
+ať kráčím světem svobodně a s otevřenou hlavou.</div>
+          </article>
+
+          <!-- 15. Modlitba ke Svarožicovi -->
+          <article class="card" data-category="bohove" id="modlitba-svarozic">
+            <span class="card-tag">K bohům • Posvátný plamen</span>
+            <h3>Modlitba ke Svarožicovi</h3>
+            <div class="prayer-text">Jasný Svarožici, posvátný ohni krbu i obětiště,
+svým živým plamenem spojuješ lidi s nebesy i mezi sebou.
+Očisti můj domov i mé srdce svým hřejivým světlem
+a uchovej v mé duši čistý plamen pravdy a naděje.</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Patička -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Úvod</a>
+        <a href="bohove.html">Bohové</a>
+        <a href="kolo-roku.html">Kolo roku</a>
+        <a href="modlitby.html">Modlitby</a>
+        <a href="clanky.html">Články</a>
+        <button type="button" class="cookie-settings-trigger">Nastavení cookies</button>
+      </div>
+      <p class="footer-copy">&copy; 2026 Rodnověří.cz – V úctě k zemi, předkům a slovanské tradici.</p>
+    </div>
+  </footer>
+
+  <!-- Cookies lišta v souladu s legislativou EU a ČR -->
+  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-modal="false">
+    <div class="cookie-inner">
+      <h3 id="cookie-title">Nastavení souborů cookies</h3>
+      <p>
+        Tento web používá nezbytné technické soubory pro své správné fungování a uložení vaší volby. 
+        S vaším výslovným souhlasem můžeme využívat také anonymní analytické cookies ke zlepšování obsahu.
+      </p>
+
+      <div class="cookie-details" id="cookie-details">
+        <div class="cookie-option">
+          <input type="checkbox" id="cookie-necessary" checked disabled>
+          <label for="cookie-necessary">
+            <strong>Nezbytné technické cookies (vždy aktivní):</strong> Zajišťují základní chod stránek a zapamatování vašeho rozhodnutí ohledně souhlasu.
+          </label>
+        </div>
+        <div class="cookie-option">
+          <input type="checkbox" id="cookie-analytics">
+          <label for="cookie-analytics">
+            <strong>Analytické cookies (volitelné):</strong> Pomáhají nám anonymně porozumět, které články a modlitby čtenáře nejvíce zajímají.
+          </label>
+        </div>
+      </div>
+
+      <div class="cookie-actions">
+        <button type="button" class="btn-cookie-equal" id="cookie-accept-all">Přijmout vše</button>
+        <button type="button" class="btn-cookie-equal" id="cookie-reject-all">Odmítnout vše</button>
+        <button type="button" class="btn-cookie-settings" id="cookie-toggle-settings">Podrobné nastavení</button>
+        <button type="button" class="btn-cookie-settings" id="cookie-save-custom">Uložit výběr</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
