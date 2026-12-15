@@ -1,0 +1,762 @@
+/* ==========================================================================
+   RODNOVERI.CZ - Hlavní styly (Přírodní, zemitá a slovanská estetika)
+   Čisté CSS bez SVG a bez kolovratu
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  /* Barevná paleta */
+  --bg-parchment: #f4efe6;
+  --bg-card: #faf7f2;
+  --bg-accent-soft: #eae2d3;
+  --text-main: #2c221e;
+  --text-muted: #5c4d44;
+  --color-forest: #2e473b;
+  --color-forest-dark: #1f3229;
+  --color-slavic-red: #9e2a2b;
+  --color-slavic-red-dark: #7a1f20;
+  --color-gold: #c59b27;
+  --border-earth: #d6cbb8;
+
+  /* Písma */
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+
+  /* Rozměry a stíny */
+  --container-width: 1120px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-soft: 0 4px 16px rgba(44, 34, 30, 0.07);
+  --shadow-hover: 0 8px 24px rgba(44, 34, 30, 0.13);
+}
+
+/* Reset a základ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-parchment);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: radial-gradient(rgba(158, 42, 43, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-slavic-red);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--color-forest);
+}
+
+/* Typografie */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-forest-dark);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.65rem;
+}
+
+p {
+  margin-bottom: 1.15rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   ČISTĚ CSS SLOVANSKÉ ORNAMENTY (Výšivka, kosočtverce úrody, osmicípá hvězda)
+   ========================================================================== */
+
+/* Tradiční vyšívací bordura */
+.slavic-border {
+  height: 12px;
+  width: 100%;
+  background-color: var(--bg-parchment);
+  background-image:
+    linear-gradient(135deg, var(--color-slavic-red) 25%, transparent 25%),
+    linear-gradient(225deg, var(--color-slavic-red) 25%, transparent 25%),
+    linear-gradient(45deg, var(--color-slavic-red) 25%, transparent 25%),
+    linear-gradient(315deg, var(--color-slavic-red) 25%, var(--bg-parchment) 25%);
+  background-position: 12px 0, 12px 0, 0 0, 0 0;
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+  border-top: 1px solid rgba(158, 42, 43, 0.25);
+  border-bottom: 1px solid rgba(158, 42, 43, 0.25);
+}
+
+/* Oddělovač sekcí se slovanským kosočtvercem úrody */
+.slavic-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2.5rem auto;
+  gap: 1rem;
+  max-width: 420px;
+}
+
+.slavic-divider::before,
+.slavic-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-slavic-red), transparent);
+}
+
+.slavic-divider span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-slavic-red);
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
+  position: relative;
+}
+
+.slavic-divider span::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background-color: var(--bg-parchment);
+}
+
+/* Osmicípá hvězda (Alatyr / slovanská rozeta) z čistého CSS */
+.alatyr-symbol {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+}
+
+.alatyr-symbol::before,
+.alatyr-symbol::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 2px solid var(--color-gold);
+  background: rgba(158, 42, 43, 0.85);
+}
+
+.alatyr-symbol::after {
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   HLAVIČKA A NAVIGACE
+   ========================================================================== */
+
+.site-header {
+  background-color: var(--color-forest-dark);
+  color: var(--bg-parchment);
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bg-parchment);
+  letter-spacing: 0.06em;
+}
+
+.brand:hover {
+  color: var(--color-gold);
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+}
+
+.main-nav a {
+  color: var(--bg-parchment);
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0;
+  position: relative;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-gold);
+  transition: width 0.25s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  width: 100%;
+}
+
+.main-nav a.active {
+  color: var(--color-gold);
+}
+
+/* Mobilní tlačítko menu */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  color: var(--bg-parchment);
+  font-family: var(--font-heading);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   HLAVNÍ OBSAH A HERO SEKCE
+   ========================================================================== */
+
+main {
+  flex: 1;
+}
+
+.hero {
+  background: linear-gradient(180deg, rgba(31, 50, 41, 0.94), rgba(46, 71, 59, 0.9)),
+              repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.05) 0, rgba(197, 155, 39, 0.05) 10px, transparent 10px, transparent 20px);
+  color: var(--bg-parchment);
+  text-align: center;
+  padding: 4.5rem 1.25rem 4rem;
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.hero h1 {
+  color: var(--bg-parchment);
+  max-width: 780px;
+  margin: 0 auto 1.2rem;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  font-size: 1.15rem;
+  color: #e8e0d2;
+}
+
+.page-header {
+  background-color: var(--bg-accent-soft);
+  padding: 3rem 1.25rem 2.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.page-header p {
+  max-width: 680px;
+  margin: 0.5rem auto 0;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+.section {
+  padding: 3.5rem 0;
+}
+
+/* Tlačítka */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-slavic-red);
+  color: #fff;
+  border-color: var(--color-slavic-red);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-slavic-red-dark);
+  color: #fff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--bg-parchment);
+  border-color: var(--color-gold);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-gold);
+  color: var(--color-forest-dark);
+}
+
+.btn-secondary {
+  background-color: var(--color-forest);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-forest-dark);
+  color: #fff;
+}
+
+/* ==========================================================================
+   BOX AKTUÁLNÍHO SVÁTKU V KOLU ROKU (Index)
+   ========================================================================== */
+
+.holiday-banner {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-earth);
+  border-left: 5px solid var(--color-slavic-red);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  margin: -2.2rem auto 2.5rem;
+  max-width: 860px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  z-index: 10;
+}
+
+.holiday-banner-label {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-slavic-red);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.holiday-banner h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.holiday-banner p {
+  margin-bottom: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MŘÍŽKY A KARTY (Bohové, Svátky, Články, Modlitby)
+   ========================================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-slavic-red);
+  margin-bottom: 0.5rem;
+}
+
+.card-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 0.85rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 1.15rem;
+}
+
+/* Čestné místo pro Domovoje */
+.card-honor {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--bg-card) 0%, #f1e9da 100%);
+  border: 2px solid var(--color-gold);
+  border-left: 6px solid var(--color-slavic-red);
+}
+
+/* Modlitby - poetický blok */
+.prayer-text {
+  background-color: var(--bg-parchment);
+  border-left: 3px solid var(--color-gold);
+  padding: 1.15rem 1.35rem;
+  margin: 0.85rem 0;
+  font-style: italic;
+  color: var(--text-main);
+  white-space: pre-line;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ==========================================================================
+   FILTROVACÍ TLAČÍTKA (Modlitby a Články)
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-btn {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-earth);
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.filter-btn.active {
+  background-color: var(--color-forest);
+  color: var(--bg-parchment);
+  border-color: var(--color-forest);
+}
+
+.hidden-item {
+  display: none !important;
+}
+
+/* ==========================================================================
+   SAMOSTATNÝ ČLÁNEK (clanky/*.html)
+   ========================================================================== */
+
+.article-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.article-container h2 {
+  margin-top: 2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.article-container ul,
+.article-container ol {
+  margin: 0 0 1.25rem 1.5rem;
+}
+
+.article-container li {
+  margin-bottom: 0.5rem;
+}
+
+.article-quote {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--bg-accent-soft);
+  border-left: 4px solid var(--color-slavic-red);
+  font-style: italic;
+  font-size: 1.08rem;
+}
+
+.article-nav {
+  max-width: 760px;
+  margin: 1.75rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   PATIČKA
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-forest-dark);
+  color: #dcd3c4;
+  margin-top: auto;
+  padding: 2.5rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer-links a,
+.cookie-settings-trigger {
+  color: #dcd3c4;
+  font-size: 0.92rem;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover,
+.cookie-settings-trigger:hover {
+  color: var(--color-gold);
+}
+
+.footer-copy {
+  font-size: 0.88rem;
+  color: #a89f91;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   COOKIES LIŠTA A NASTAVENÍ (Legislativa EU a ČR - Opt-in)
+   ========================================================================== */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-card);
+  border-top: 3px solid var(--color-slavic-red);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
+  padding: 1.5rem 1.25rem;
+  z-index: 1000;
+  display: none;
+}
+
+.cookie-banner.visible {
+  display: block;
+}
+
+.cookie-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.cookie-inner h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+  color: var(--color-forest-dark);
+}
+
+.cookie-inner p {
+  font-size: 0.94rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.cookie-details {
+  display: none;
+  background-color: var(--bg-parchment);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cookie-details.open {
+  display: block;
+}
+
+.cookie-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.cookie-option:last-child {
+  margin-bottom: 0;
+}
+
+.cookie-option input[type="checkbox"] {
+  margin-top: 0.3rem;
+  accent-color: var(--color-forest);
+  width: 16px;
+  height: 16px;
+}
+
+.cookie-option label {
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Rovnocenná tlačítka pro Přijmout i Odmítnout dle zákona */
+.btn-cookie-equal {
+  background-color: var(--color-forest);
+  color: #fff;
+  border: 1px solid var(--color-forest);
+  padding: 0.65rem 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cookie-equal:hover {
+  background-color: var(--color-forest-dark);
+}
+
+.btn-cookie-settings {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-earth);
+  padding: 0.65rem 1.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn-cookie-settings:hover {
+  border-color: var(--color-slavic-red);
+  color: var(--color-slavic-red);
+}
+
+/* ==========================================================================
+   RESPONZIVITA (Mobilní zařízení)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-forest-dark);
+    border-top: 1px solid rgba(197, 155, 39, 0.3);
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .article-container {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .cookie-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-cookie-equal,
+  .btn-cookie-settings {
+    width: 100%;
+    text-align: center;
+  }
+}
